@@ -1,0 +1,38 @@
+<!-- Header section -->
+<div class="unisex-parlour-header">
+  <h1 class="header-title">Unisex Parlours</h1>
+  <div class="search-container">
+    <input type="text" placeholder="Search unisex parlour name" class="search-bar">
+    <div class="location-icon" (click)="toggleLocationMenu()">
+      <img src="assets/location-icon.png" alt="Location Icon" class="icon-img">
+      Location
+      <div class="location-menu" [ngClass]="{'show': showLocationMenu}">
+        <ul>
+          <li><a (click)="filterByLocation('Thirunelveli')">Thirunelveli</a></li>
+          <li><a (click)="filterByLocation('Palayamkottai')">Palayamkottai</a></li>
+          <li><a (click)="filterByLocation('Perumalpuram')">Perumalpuram</a></li>
+         
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Card section -->
+<div class="container">
+  <div class="unisex-parlour-cards">
+    <div class="unisex-parlour-card" *ngFor="let unisexParlour of filteredUnisexParlours">
+      <img [src]="unisexParlour.img" alt="{{unisexParlour.name}}" class="unisex-parlour-img">
+      <div class="unisex-parlour-details">
+        <h3 class="unisex-parlour-name">{{unisexParlour.name}}</h3>
+        <p class="unisex-parlour-location"><strong>Location:</strong> {{unisexParlour.location}}</p>
+        <p class="unisex-parlour-specialty"><strong>Specialty:</strong> {{unisexParlour.specialty}}</p>
+        <p class="unisex-parlour-services"><strong>Services:</strong> {{unisexParlour.services.join(', ')}}</p>
+        <div *ngIf="selectedUnisexParlourId === unisexParlour.id">
+          <h4>Details</h4>
+          <button (click)="hideDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

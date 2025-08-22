@@ -1,0 +1,37 @@
+/* Navbar styling */
+.navbar {
+    background-color: #343a40;
+    height: 100px;
+    margin-bottom: 10px;
+
+  }
+  
+  .navbar-brand {
+    font-size: 1.5rem; /* Increase font size for brand name */
+    font-weight: bold;
+  }
+  
+  .navbar-nav .nav-link {
+    font-size: 1rem; /* Increase font size for nav links */
+  }
+  
+  .navbar-nav .nav-link.active {
+    font-weight: bold; /* Highlight active link */
+  }
+  
+  /* Larger search bar */
+  .form-control {
+    width: 800px; /* Adjust width as needed */
+    font-size: 1rem; /* Increase font size inside the search bar */
+  }
+  
+  .btn-outline-success {
+    font-size: 1rem; /* Increase font size for the button */
+    padding: 0.5rem 1rem; /* Increase padding for better click area */
+  }
+  
+  /* Adjust spacing for navbar items */
+  .navbar-nav.ml-auto .nav-item {
+    margin-left: 1rem; /* Space between items */
+  }
+  

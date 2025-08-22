@@ -1,0 +1,51 @@
+<!-- Header for the scan center component -->
+<header class="scan-center-header">
+  <h1 class="header-title">Scan Centers</h1>
+  <div class="search-container">
+    <input type="text" [(ngModel)]="searchQuery" (input)="searchCity()" placeholder="Search scan center name or specialty" class="search-bar">
+    <div class="location-icon" (click)="toggleLocationMenu()">
+      <img src="assets/location-icon.png" alt="Location Icon" class="icon-img">
+      Location
+      <div class="location-menu" [ngClass]="{'show': showLocationMenu}">
+        <ul>
+          <li><a (click)="filterByLocation('Thirunelveli')">Thirunelveli</a></li>
+          <li><a (click)="filterByLocation('Palayamkottai')">Palayamkottai</a></li>
+          <li><a (click)="filterByLocation('Perumalpuram')">Perumalpuram</a></li>
+        </ul>
+        <button class="view-all-button" (click)="viewAllCities()">View All</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Scan Center Cards Section -->
+<section class="scan-center-cards">
+  <div class="scan-center-card" *ngFor="let scanCenter of filteredScanCenters">
+    <img [src]="scanCenter.img" alt="{{scanCenter.name}}" class="scan-center-img">
+    <div class="scan-center-details">
+      <h2 class="scan-center-name">{{scanCenter.name}}</h2>
+      <p class="scan-center-location">Location: {{scanCenter.location}}</p>
+      <p class="scan-center-specialty">Specialty: {{scanCenter.specialty}}</p>
+      <p class="scan-center-description">Available Scans: {{scanCenter.scans.join(', ')}}</p>
+      
+      <!-- Display scan center details -->
+      <div *ngIf="selectedScanCenterId === scanCenter.id">
+        <h4>Details</h4>
+        <p><strong>Location:</strong> {{scanCenter.location}}</p>
+        <p><strong>Specialty:</strong> {{scanCenter.specialty}}</p>
+        <p><strong>Available Scans:</strong> {{scanCenter.scans.join(', ')}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Area selection dialog -->
+<div class="area-dialog" *ngIf="showAreaDialog">
+  <h3>Select Area</h3>
+  <ul>
+    <li *ngFor="let area of selectedCityAreas">
+      <button (click)="filterByArea(area)">{{area}}</button>
+    </li>
+  </ul>
+  <button (click)="closeAreaDialog()">Close</button>
+</div>

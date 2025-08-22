@@ -1,0 +1,51 @@
+<!-- Header for the hospital component -->
+<header class="hospital-header">
+  <h1 class="header-title">Hospitals</h1>
+  <div class="search-container">
+    <input type="text" placeholder="Search hospital name" class="search-bar" [(ngModel)]="searchQuery" (input)="searchHospitals()">
+    <div class="location-icon" (click)="toggleLocationMenu()">
+      <img src="assets/location-icon.png" alt="Location Icon" class="icon-img">
+      Location
+     <!-- Location Menu -->
+<div class="location-menu" [class.show]="showLocationMenu">
+  <input type="text" [(ngModel)]="locationSearchQuery" (input)="searchCity()" placeholder="Search city">
+  <ul>
+    <li *ngFor="let city of filteredCities">
+      <button (click)="filterByLocation(city, $event)">{{ city }}</button>
+    </li>
+  </ul>
+  <button class="view-all-button" (click)="viewAllCities()">View All Cities</button>
+
+
+
+</div>
+</div>
+</div>
+
+      
+</header>
+
+<!-- Area selection dialog box -->
+<div class="area-dialog" *ngIf="showAreaDialog">
+  <h3>Select Area</h3>
+  <ul>
+    <li *ngFor="let area of selectedCityAreas">
+      <button (click)="filterByArea(area)">{{ area }}</button>
+    </li>
+  </ul>
+  <button (click)="closeAreaDialog()">Close</button>
+</div>
+
+<!-- Hospital cards section -->
+<section class="hospital-cards">
+  <div class="hospital-card" *ngFor="let hospital of filteredHospitals">
+    <img [src]="hospital.img" alt="{{hospital.name}}" class="hospital-img">
+    <div class="hospital-details">
+      <h2 class="hospital-name">{{hospital.name}}</h2>
+      <p class="hospital-area">Area: {{hospital.area}}</p>
+      <p class="hospital-city">City: {{hospital.city}}</p>
+      <p class="hospital-specialty">Specialty: {{hospital.specialty}}</p>
+      <p class="hospital-description">{{hospital.description}}</p>
+    </div>
+  </div>
+</section>

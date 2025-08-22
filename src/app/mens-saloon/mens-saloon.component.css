@@ -1,0 +1,216 @@
+/* Header styling */
+.mens-saloon-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: rgb(213, 243, 199);
+  border-bottom: 1px solid #ddd;
+  margin-top: 30px; /* Set header 30px from the top of the page */
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #326130;
+  margin: 0;
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+}
+
+.search-bar {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  width: 100%;
+  max-width: 1000px;
+  box-sizing: border-box;
+}
+
+.location-icon {
+  position: relative;
+  margin-left: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #0d0d0d;
+  font-size: 16px;
+}
+
+.icon-img {
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+}
+
+.location-menu {
+  display: none; /* Controlled by the .show class */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #f8f9f9;
+  border: 1px solid #607f6b;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  padding: 20px;
+  z-index: 10;
+}
+
+.location-menu.show {
+  display: block;
+}
+
+.location-menu input[type="text"] {
+  padding: 8px;
+  border: 1px solid #f3f8f2;
+  border-radius: 4px;
+  width: calc(100% - 16px);
+  margin-bottom: 10px;
+}
+
+.location-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.location-menu li {
+  padding: 8px 12px;
+}
+
+.location-menu li button {
+  background: none;
+  border: none;
+  color: #479b55;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+}
+
+.location-menu li button:hover {
+  background-color: #f0f0f0;
+}
+
+.view-all-button {
+  background: none;
+  border: none;
+  color: #007bff;
+  cursor: pointer;
+  font-size: 16px;
+  text-align: center;
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.view-all-button:hover {
+  text-decoration: underline;
+}
+
+/* Area selection dialog styling */
+.area-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgb(246, 249, 246);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  z-index: 20;
+  padding: 20px;
+  text-align: center;
+}
+
+.area-dialog h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.area-dialog ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.area-dialog li {
+  padding: 8px 12px;
+}
+
+.area-dialog li button {
+  background: rgb(253, 255, 253);
+  border: none;
+  color: #51755a;
+  text-align: left;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+}
+
+.area-dialog li button:hover {
+  background-color: #c6fac0;
+}
+
+/* Card section styling */
+.mens-saloon-cards {
+  display: flex;
+  flex-direction: column; /* Arrange cards in a column */
+  gap: 20px; /* Space between cards */
+  padding: 20px;
+  background-color: #f9f9f9; /* Background color for the section */
+}
+
+.mens-saloon-card {
+  background-color: #dff6e1;
+  border: 1px solid #5ddb8f;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: row; /* Arrange image and details in a row */
+  padding: 15px;
+  align-items: center; /* Center-align items vertically */
+  height: 200px; /* Fixed height for cards */
+  box-sizing: border-box; /* Ensure padding and border are included in the width and height */
+}
+
+.mens-saloon-img {
+  width: 30%; /* Adjust width as needed */
+  height: 100%; /* Ensure image takes full height of the card */
+  object-fit: cover;
+  border-radius: 8px; /* Optional: round the image corners */
+  margin-right: 15px; /* Space between image and details */
+}
+
+.mens-saloon-details {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Vertically center the content */
+  padding: 15px 0;
+}
+
+.mens-saloon-name {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 0 0 10px;
+  color: #488229;
+}
+
+.mens-saloon-location,
+.mens-saloon-specialty,
+.mens-saloon-services {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.mens-saloon-details button {
+  margin-top: 10px;
+}

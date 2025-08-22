@@ -1,0 +1,28 @@
+<!-- cart.component.html -->
+<div class="container">
+    <h2>Your Cart</h2>
+    
+    <div *ngIf="cartItems.length > 0; else emptyCart">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <img [src]="item.img" alt="{{item.name}}" />
+        <div class="item-details">
+          <h3>{{item.name}}</h3>
+          <p><strong>Price:</strong> {{item.price | currency}}</p>
+          <p><strong>Quantity:</strong> 
+            <input type="number" [(ngModel)]="item.quantity" (change)="updateTotal()" min="1" />
+          </p>
+          <button (click)="removeItem(item.id)" class="btn btn-danger">Remove</button>
+        </div>
+      </div>
+  
+      <div class="cart-summary">
+        <h3>Total: {{total | currency}}</h3>
+        <button (click)="checkout()" class="btn btn-primary">Proceed to Checkout</button>
+      </div>
+    </div>
+  
+    <ng-template #emptyCart>
+      <p>Your cart is empty.</p>
+    </ng-template>
+  </div>
+  

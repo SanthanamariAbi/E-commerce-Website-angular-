@@ -1,0 +1,75 @@
+/* header.component.scss */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background-color: #f8f8f8;
+}
+
+.logo img {
+  height: 80px; /* Adjust as needed */
+  width: auto; /* Maintain aspect ratio */
+}
+
+.search-bar {
+  flex: 1;
+  margin: 0 20px;
+  padding: 10px;
+}
+
+.cart-icon {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.profile-pic {
+  height: 40px; /* Adjust as needed */
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.profile-name {
+  margin-right: 10px;
+}
+
+.profile-menu {
+  display: none; /* Hidden by default */
+  position: absolute;
+  background-color: white;
+  border: 1px solid #0e0e0e;
+  padding: 100px;
+  right: -10px;
+}
+
+.profile:hover .profile-menu {
+  display: block; /* Show menu on hover */
+}
+
+.profile-menu a {
+  display: block;
+  margin: 5px 0;
+  text-decoration: none;
+  font-size: 20px;
+  color: #333;
+}
+
+.profile-menu a:hover {
+  background-color: #f0f0f0;
+}

@@ -1,0 +1,42 @@
+<!-- Beauty Parlour Header -->
+<div class="beauty-parlour-header">
+  <h1 class="header-title">Beauty Parlours</h1>
+  <div class="search-container">
+    <input type="text" placeholder="Search beauty parlour name" class="search-bar">
+    <div class="location-icon" (click)="toggleLocationMenu()">
+      <img src="assets/location-icon.png" alt="Location Icon" class="icon-img">
+      Location
+      <div class="location-menu" [ngClass]="{'show': showLocationMenu}">
+        <ul>
+          <li><a (click)="filterByLocation('Thirunelveli')">Thirunelveli</a></li>
+          <li><a (click)="filterByLocation('Palayamkottai')">Palayamkottai</a></li>
+          <li><a (click)="filterByLocation('Perumalpuram')">Perumalpuram</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Beauty Parlour Cards Section -->
+<div class="container">
+  <div class="card-container">
+    <div class="card" *ngFor="let beautyParlour of filteredBeautyParlours">
+      <img [src]="beautyParlour.img" alt="{{beautyParlour.name}}" class="card-img">
+      <div class="card-details">
+        <h3>{{beautyParlour.name}}</h3>
+        <p><strong>Location:</strong> {{beautyParlour.location}}</p>
+        <p><strong>Specialty:</strong> {{beautyParlour.specialty}}</p>
+        <p><strong>Services:</strong> {{beautyParlour.services.join(', ')}}</p>
+        
+        <!-- Display beauty parlour details -->
+        <div *ngIf="selectedBeautyParlourId === beautyParlour.id" class="details">
+          <h4>Details</h4>
+          <p><strong>Location:</strong> {{beautyParlour.location}}</p>
+          <p><strong>Specialty:</strong> {{beautyParlour.specialty}}</p>
+          <p><strong>Services:</strong> {{beautyParlour.services.join(', ')}}</p>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

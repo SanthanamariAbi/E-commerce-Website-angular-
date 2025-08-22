@@ -1,0 +1,51 @@
+nav {
+  background-color:rgb(179, 234, 189);
+  padding: 10px 0; /* Vertical padding for the navbar */
+   /* Bottom border for visibility */
+  width: 100%; /* Ensure the navbar spans the entire width of the viewport */
+  box-sizing: border-box;
+ border-left:60px solid white;
+ border-right:60px solid white;/* Include padding and border in the element's total width and height */
+}
+
+nav ul {
+  display: flex;
+  justify-content: space-between; /* Space out the list items */
+  list-style: none;
+  padding: 0;
+  margin: 0 auto; /* Center the navbar items */
+  width: 100%; /* Full width to ensure items span the entire navbar */
+  max-width: 1200px; /* Optional: set a maximum width for better layout control */
+}
+
+nav li {
+  flex: 1; /* Each list item takes equal space */
+  text-align: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #35714b;
+  font-size: 16px; /* Font size for better readability */
+  font-weight: 600;
+  display: block; /* Ensure the anchor wraps the content */
+  padding: 0 10px; /* Horizontal padding for spacing */
+  box-sizing: border-box; /* Ensure padding is included in the width */
+}
+
+nav img {
+  width: 100%; /* Ensure images fill the list item container */
+  height: auto;
+  border-radius: 3px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+nav img:hover {
+  transform: scale(1.05); /* Slightly enlarge the image on hover */
+}
+
+nav div {
+  margin-top: 10px;
+  font-size: 14px;
+}

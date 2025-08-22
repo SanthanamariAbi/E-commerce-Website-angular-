@@ -1,0 +1,39 @@
+<!-- Header section -->
+<div class="mens-saloon-header">
+  <h1 class="header-title">Men's Saloons</h1>
+  <div class="search-container">
+    <input type="text" placeholder="Search men's saloon name" class="search-bar">
+    <div class="location-icon" (click)="toggleLocationMenu()">
+      <img src="assets/location-icon.png" alt="Location Icon" class="icon-img">
+      Location
+      <div class="location-menu" [ngClass]="{'show': showLocationMenu}">
+        <ul>
+          <li><a (click)="filterByLocation('Thirunelveli')">Thirunelveli</a></li>
+          <li><a (click)="filterByLocation('Palayamkottai')">Palayamkottai</a></li>
+          <li><a (click)="filterByLocation('Perumalpuram')">Perumalpuram</a></li>
+>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Card section -->
+<div class="container">
+  <div class="mens-saloon-cards">
+    <div class="mens-saloon-card" *ngFor="let mensSaloon of filteredMensSaloons">
+      <img [src]="mensSaloon.img" alt="{{mensSaloon.name}}" class="mens-saloon-img">
+      <div class="mens-saloon-details">
+        <h3 class="mens-saloon-name">{{mensSaloon.name}}</h3>
+        <p class="mens-saloon-location"><strong>Location:</strong> {{mensSaloon.location}}</p>
+        <p class="mens-saloon-specialty"><strong>Specialty:</strong> {{mensSaloon.specialty}}</p>
+        <p class="mens-saloon-services"><strong>Services:</strong> {{mensSaloon.services.join(', ')}}</p>
+       
+        <div *ngIf="selectedMensSaloonId === mensSaloon.id">
+          <h4>Details</h4>
+         
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

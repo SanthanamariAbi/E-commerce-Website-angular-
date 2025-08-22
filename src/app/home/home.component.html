@@ -1,0 +1,89 @@
+<div class="home-container">
+
+<div class="slider background-img">
+  <div class="slider-container">
+    <div class="slides" [ngStyle]="{ 'transform': 'translateX(-' + currentSlide * 100 + '%)' }">
+      <div class="slide" *ngFor="let image of images; let i = index">
+        <img [src]="image" alt="Image {{i + 1}}">
+      </div>
+    </div>
+    <div class="navigation background-img">
+      <button class="prev" (click)="prevSlide()">&#10094;</button>
+      <button class="next" (click)="nextSlide()">&#10095;</button>
+    </div>
+  </div>
+  <div class="dots">
+    <span *ngFor="let dot of images; let i = index" [ngClass]="{'active': i === currentSlide}" (click)="goToSlide(i)"></span>
+  </div>
+</div>
+
+<!-- Best of Hospitals section -->
+<div class="best-of-card background-img">
+  <h2>Best of Hospitals</h2>
+  <div class="best-images">
+    <div class="best-item card" *ngFor="let item of bestHospitals">
+      <img [src]="item.img" alt="{{item.name}}" class="card-img">
+      <div class="card-info">
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Best of Scan Centers section -->
+<div class="best-of-card background-img">
+  <h2>Best of Scan Centers</h2>
+  <div class="best-images">
+    <div class="best-item card" *ngFor="let item of bestScanCenters">
+      <img [src]="item.img" alt="{{item.name}}" class="card-img">
+      <div class="card-info">
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Best of Beauty Parlours section -->
+<div class="best-of-card background-img">
+  <h2>Best of Beauty Parlours</h2>
+  <div class="best-images">
+    <div class="best-item card" *ngFor="let item of bestBeautyParlours">
+      <img [src]="item.img" alt="{{item.name}}" class="card-img">
+      <div class="card-info">
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Best of Men's Salons section -->
+<div class="best-of-card background-img">
+  <h2>Best of Men's Salons</h2>
+  <div class="best-images">
+    <div class="best-item card" *ngFor="let item of bestMensSalons">
+      <img [src]="item.img" alt="{{item.name}}" class="card-img">
+      <div class="card-info">
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+         </div>
+    </div>
+  </div>
+</div>
+
+<!-- Best of Unisex Parlours section -->
+<div class="best-of-card background-img">
+  <h2>Best of Unisex Parlours</h2>
+  <div class="best-images">
+    <div class="best-item card" *ngFor="let item of bestUnisexParlours">
+      <img [src]="item.img" alt="{{item.name}}" class="card-img">
+      <div class="card-info">
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+         </div>
+    </div>
+  </div>
+</div>
+</div>
